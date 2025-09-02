@@ -1,0 +1,60 @@
+﻿@model LaptopStore.Models.ViewModels.ProductFormViewModel
+
+@{
+    ViewData["Title"] = "Thêm sản phẩm mới";
+}
+
+<h1>@ViewData["Title"]</h1>
+<p>Điền đầy đủ thông tin cho sản phẩm mới vào các ô bên dưới.</p>
+<hr />
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+    <div class="row">
+        <div class="col-md-4">
+            <h4>Thông tin chung</h4>
+            <div class="form-group mb-3"><label asp-for="Name"></label><input asp-for="Name" class="form-control" /></div>
+            <div class="form-group mb-3"><label asp-for="Price"></label><input asp-for="Price" class="form-control" /></div>
+            <div class="form-group mb-3"><label asp-for="OldPrice"></label><input asp-for="OldPrice" class="form-control" /></div>
+            <div class="form-group mb-3"><label asp-for="ImageUrl"></label><input asp-for="ImageUrl" class="form-control" /></div>
+            <div class="form-group mb-3"><label asp-for="ProductState"></label><input asp-for="ProductState" class="form-control" /></div>
+            <div class="form-group mb-3"><label asp-for="StockStatus"></label><input asp-for="StockStatus" class="form-control" /></div>
+            <div class="form-group mb-3"><label asp-for="Warranty"></label><input asp-for="Warranty" class="form-control" /></div>
+            <hr />
+            <h4>Phân loại</h4>
+            <div class="form-group mb-3">
+                <label asp-for="CategoryId"></label>
+                <select asp-for="CategoryId" class="form-select" asp-items="@Model.Categories">
+                    <option value="">-- Chọn Danh mục --</option>
+                </select>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="BrandId"></label>
+                <select asp-for="BrandId" class="form-select" asp-items="@Model.Brands">
+                    <option value="">-- Chọn Thương hiệu --</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <h4>Thông số kỹ thuật</h4>
+            <div class="row">
+                <div class="col-md-6 form-group mb-3"><label asp-for="Cpu" class="fw-bold"></label><input asp-for="Cpu" class="form-control" /></div>
+                <div class="col-md-6 form-group mb-3"><label asp-for="CpuDetail"></label><textarea asp-for="CpuDetail" class="form-control" rows="2"></textarea></div>
+                <div class="col-md-6 form-group mb-3"><label asp-for="Ram" class="fw-bold"></label><input asp-for="Ram" class="form-control" /></div>
+                <div class="col-md-6 form-group mb-3"><label asp-for="RamDetail"></label><textarea asp-for="RamDetail" class="form-control" rows="2"></textarea></div>
+                <div class="col-md-6 form-group mb-3"><label asp-for="Storage" class="fw-bold"></label><input asp-for="Storage" class="form-control" /></div>
+                <div class="col-md-6 form-group mb-3"><label asp-for="StorageDetail"></label><textarea asp-for="StorageDetail" class="form-control" rows="2"></textarea></div>
+                <div class="col-md-6 form-group mb-3"><label asp-for="Screen" class="fw-bold"></label><input asp-for="Screen" class="form-control" /></div>
+                <div class="col-md-6 form-group mb-3"><label asp-for="ScreenDetail"></label><textarea asp-for="ScreenDetail" class="form-control" rows="2"></textarea></div>
+                <div class="col-md-6 form-group mb-3"><label asp-for="GpuDetail"></label><input asp-for="GpuDetail" class="form-control" /></div>
+                <div class="col-md-6 form-group mb-3"><label asp-for="OperatingSystemDetail"></label><input asp-for="OperatingSystemDetail" class="form-control" /></div>
+            </div>
+        </div>
+    </div>
+    <hr />
+    <div class="form-group mt-3">
+        <input type="submit" value="Tạo mới sản phẩm" class="btn btn-primary" />
+        <a asp-action="Index" class="btn btn-secondary">Quay lại danh sách</a>
+    </div>
+</form>

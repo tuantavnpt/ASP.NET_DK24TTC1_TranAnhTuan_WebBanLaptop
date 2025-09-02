@@ -1,0 +1,10 @@
+﻿@model LaptopStore.Models.Brand
+<h3>Bạn có chắc chắn muốn xóa thương hiệu này?</h3>
+<div>
+    <h4>@Model.Name</h4>
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Xóa" class="btn btn-danger" /> |
+        <a asp-action="Index">Hủy</a>
+    </form>
+</div>

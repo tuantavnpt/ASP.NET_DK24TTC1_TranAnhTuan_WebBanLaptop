@@ -1,0 +1,8 @@
+﻿@model LaptopStore.Models.Brand
+<h1>Sửa Thương hiệu</h1>
+<form asp-action="Edit">
+    <input type="hidden" asp-for="Id" />
+    <div class="form-group"><label asp-for="Name"></label><input asp-for="Name" class="form-control" /></div>
+    <div class="form-group"><label asp-for="LogoUrl"></label><input asp-for="LogoUrl" class="form-control" /></div>
+    <button type="submit" class="btn btn-success">Lưu thay đổi</button>
+</form>

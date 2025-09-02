@@ -1,0 +1,125 @@
+﻿@model LaptopStore.Models.ViewModels.HomeViewModel
+
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+@* HÀNG 1: DANH MỤC VÀ BANNER *@
+<div class="row mb-4">
+    @* CỘT TRÁI: DANH MỤC SẢN PHẨM *@
+    <div class="col-lg-3">
+        <div class="card">
+            <div class="card-header bg-dark text-white fw-bold">
+                <i class="fas fa-bars me-2"></i>
+                DANH MỤC SẢN PHẨM
+            </div>
+            <div class="list-group list-group-flush">
+                @foreach (var category in Model.Categories)
+                {
+                    <a asp-controller="Store" asp-action="Index" asp-route-categoryId="@category.Id" class="list-group-item list-group-item-action">@category.Name</a>
+                }
+            </div>
+        </div>
+    </div>
+
+    @* CỘT PHẢI: BANNER *@
+    <div class="col-lg-9">
+        @* BANNER HOÀN CHỈNH *@
+        <div id="heroCarousel" class="carousel slide mb-4" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                @for (int i = 0; i < Model.Banners.Count; i++)
+                {
+                    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="@i" class="@(i == 0 ? "active" : "")" aria-current="true"></button>
+                }
+            </div>
+            <div class="carousel-inner rounded shadow-sm">
+                @foreach (var banner in Model.Banners)
+                {
+                    <div class="carousel-item @(Model.Banners.IndexOf(banner) == 0 ? "active" : "")">
+                        @* Bọc banner trong thẻ <a> để có thể click *@
+                        <a href="@banner.LinkUrl">
+                            <img src="@banner.ImageUrl" class="d-block w-100" alt="Banner" style="max-height: 300px; object-fit: cover;">
+                        </a>
+                    </div>
+                }
+            </div>
+            @* THÊM CÁC NÚT BẤM ĐIỀU KHIỂN *@
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+
+    </div>
+</div>
+
+@* HÀNG 2: DẢI BĂNG THƯƠNG HIỆU *@
+<div class="card mb-4">
+    <div class="card-body d-flex justify-content-around align-items-center flex-wrap py-2">
+        @foreach (var brand in Model.Brands)
+        {
+            <a asp-controller="Store" asp-action="Index" asp-route-brandId="@brand.Id" class="p-2">
+                <img src="@brand.LogoUrl" alt="@brand.Name" style="height: 30px; max-width: 100px; filter: grayscale(100%); transition: 0.2s;" onmouseover="this.style.filter='grayscale(0%)'" onmouseout="this.style.filter='grayscale(100%)'">
+            </a>
+        }
+    </div>
+</div>
+
+@* HÀNG 3: BỘ LỌC *@
+<div class="d-flex gap-2 mb-3">
+    <div class="dropdown">
+        <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">Dòng sản phẩm</button>
+        <ul class="dropdown-menu">
+            @foreach (var category in Model.Categories)
+            {
+                <li><a class="dropdown-item" asp-controller="Store" asp-action="Index" asp-route-categoryId="@category.Id">@category.Name</a></li>
+            }
+        </ul>
+    </div>
+    <div class="dropdown">
+        <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">Mức giá</button>
+        <ul class="dropdown-menu">
+            <li><a class="dropdown-item" asp-controller="Store" asp-action="Index" asp-route-priceRange="duoi-15">Dưới 15 triệu</a></li>
+            <li><a class="dropdown-item" asp-controller="Store" asp-action="Index" asp-route-priceRange="15-25">Từ 15 - 25 triệu</a></li>
+            <li><a class="dropdown-item" asp-controller="Store" asp-action="Index" asp-route-priceRange="tren-25">Trên 25 triệu</a></li>
+        </ul>
+    </div>
+    <div class="dropdown">
+        <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">Sắp xếp</button>
+        <ul class="dropdown-menu">
+            <li><a class="dropdown-item" asp-controller="Store" asp-action="Index" asp-route-sortOrder="price_asc">Giá tăng dần</a></li>
+            <li><a class="dropdown-item" asp-controller="Store" asp-action="Index" asp-route-sortOrder="price_desc">Giá giảm dần</a></li>
+        </ul>
+    </div>
+</div>
+
+@* HÀNG 4: DANH SÁCH SẢN PHẨM *@
+<div class="row">
+    @foreach (var product in Model.Products)
+    {
+        <div class="col-md-4 col-lg-3 mb-4">
+            <div class="card h-100 shadow-sm product-card">
+                <a asp-controller="Product" asp-action="Details" asp-route-id="@product.Id">
+                    <img src="@product.ImageUrl" class="card-img-top" alt="@product.Name" style="height: 200px; object-fit: contain; padding: 10px;">
+                </a>
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">
+                        <a asp-controller="Product" asp-action="Details" asp-route-id="@product.Id" class="text-dark text-decoration-none">@product.Name</a>
+                    </h5>
+                    <ul class="list-unstyled text-muted small mt-2 mb-3">
+                        <li><strong>CPU:</strong> @product.Cpu</li>
+                        <li><strong>RAM:</strong> @product.Ram</li>
+                    </ul>
+                    <div class="mt-auto d-flex justify-content-between align-items-center">
+                        <p class="h5 text-danger fw-bold mb-0">@product.Price.ToString("N0") đ</p>
+                        <a asp-controller="Product" asp-action="Details" asp-route-id="@product.Id" class="btn btn-primary btn-sm">Chi tiết</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

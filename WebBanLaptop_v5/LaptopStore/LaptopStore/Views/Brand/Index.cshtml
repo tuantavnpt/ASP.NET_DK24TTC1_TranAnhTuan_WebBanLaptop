@@ -1,0 +1,21 @@
+﻿@model IEnumerable<LaptopStore.Models.Brand>
+<h1>Quản lý Thương hiệu</h1>
+<p><a asp-action="Create" class="btn btn-primary">Thêm Thương hiệu mới</a></p>
+<table class="table">
+    <thead><tr><th>Logo</th><th>Tên</th><th></th></tr></thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td><img src="@item.LogoUrl" style="height: 30px;" /></td>
+                <td>@item.Name</td>
+                              
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Sửa</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Xóa</a>
+                </td>
+                
+            </tr>
+        }
+    </tbody>
+</table>
